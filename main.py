@@ -21,8 +21,11 @@ name = listdir(input_dir)[0]
 with open(input_dir + "/" + name, "rb") as source:
     data = source.read()
 
+# Letter indices: map a-z to 0-25 and delete the count digits.
 indices = data.translate(TO_INDEX, DELETE_COUNTS)
+# Count tokens: letters become spaces, so split yields the counts.
 counts = data.translate(TO_SPACE).split()
+# Repeat each letter its count times in C-backed map loops, then join once.
 result = b"".join(map(
     bytes.__mul__,
     map(LETTERS.__getitem__, indices),
